@@ -728,6 +728,7 @@
 .project-content h3 { font-size: 1.25rem; line-height: 1.25; margin: .65rem 0; letter-spacing: -.025em; }
 .project-content p, .empty-projects { color: #94aab7; font-size: .88rem; line-height: 1.6; }
 .project-content p { min-height: 5.7em; }
+.project-content .project-context { min-height: 0; margin-bottom: .75rem; color: #9de4e4; font-size: .78rem; font-weight: 600; }
 .project-tech { margin: 1.3rem 0; }
 .project-tech span { font-size: .7rem; padding: .35rem .5rem; }
 .project-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; min-height: 1.4rem; }
