@@ -1,0 +1,29 @@
+<section id="contact" class="content-section">
+  <div class="contact-split">
+    <div class="contact-direct">
+      <span class="section-index">06 / CONTACT</span>
+      <h2 class="direct-heading">Let's make the next workflow better<span class="cyan-text">.</span></h2>
+      <p class="direct-sub">Have a role or project in mind? I'd love to hear about it.</p>
+      <a href="https://www.linkedin.com/in/tasneemshehata/" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <span><i class="bi bi-linkedin" aria-hidden="true"></i> Let's connect on LinkedIn</span>
+        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="contact-form-box">
+      <div class="form-header"><span class="form-status">{{ isConfigured ? 'PRIVATE EMAIL FORM' : 'PREVIEW · EMAIL DELIVERY PENDING' }}</span><i class="bi bi-envelope-paper" aria-hidden="true"></i></div>
+      <h3>Email me</h3>
+      <p class="form-note">{{ isConfigured ? 'Your message goes to my private inbox without displaying my email address.' : 'Email delivery will be enabled once the private inbox is connected.' }}</p>
+      <form #messageForm="ngForm" (ngSubmit)="sendMessage(messageForm)">
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" type="text" [(ngModel)]="contactForm.name" name="name" placeholder="Your name" autocomplete="name" required />
+        <label for="contact-email">Your email</label>
+        <input id="contact-email" type="email" [(ngModel)]="contactForm.email" name="email" placeholder="you@example.com" autocomplete="email" email required />
+        <label for="contact-message">What would you like to discuss?</label>
+        <textarea id="contact-message" [(ngModel)]="contactForm.message" name="message" rows="5" placeholder="A short note about your project or opportunity" required></textarea>
+        <button type="submit" class="btn-submit" [disabled]="!isConfigured || messageForm.invalid || isSubmitting">{{ isSubmitting ? 'Sending...' : 'Send email' }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+        <p class="form-feedback" [hidden]="!statusMessage" role="status" aria-live="polite">{{ statusMessage }}</p>
+      </form>
+    </div>
+  </div>
+</section>

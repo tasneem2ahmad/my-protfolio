@@ -1,0 +1,45 @@
+<section id="experience" class="content-section">
+  <div class="section-heading-row">
+    <div><span class="section-index">01 / EXPERIENCE</span><h2 class="left-section-title">Built for how teams actually work<span class="cyan-text">.</span></h2></div>
+    <p>From CRM ownership to support handoffs, I build features that preserve context as work moves between people.</p>
+  </div>
+  <div class="experience-highlights">
+    <article class="experience-highlight" *ngFor="let highlight of highlights">
+      <div class="highlight-meta"><span>{{ highlight.number }}</span><span>{{ highlight.label }}</span></div>
+      <div class="highlight-diagram" aria-hidden="true" [ngSwitch]="highlight.number">
+        <div *ngSwitchCase="'01'" class="mini-crm">
+          <span class="mini-chip">LEAD</span><span class="mini-flow-arrow">→</span><span class="mini-chip">NEW OWNER</span>
+          <div class="mini-trail"><i></i><i></i><i></i><span>Deal + activity history</span></div>
+        </div>
+        <div *ngSwitchCase="'02'" class="mini-day">
+          <div><span class="mini-check"></span> Assigned leads <b>Today</b></div>
+          <div><span class="mini-check"></span> Planned calls <b>Next</b></div>
+          <div><span class="mini-check"></span> Follow-ups <b>Open</b></div>
+        </div>
+        <div *ngSwitchCase="'03'" class="mini-support">
+          <div><span class="mini-ticket">TICKET</span><span class="mini-ticket-status">IN PROGRESS</span></div>
+          <div class="mini-timeline"><i></i><i></i><i></i></div>
+          <span>Status and history carry forward</span>
+        </div>
+      </div>
+      <h3>{{ highlight.title }}</h3>
+      <dl class="highlight-story">
+        <div><dt>Situation</dt><dd>{{ highlight.challenge }}</dd></div>
+        <div><dt>Built</dt><dd>{{ highlight.built }}</dd></div>
+        <div><dt>Result</dt><dd>{{ highlight.result }}</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="timeline-list">
+    <div class="timeline-card" *ngFor="let exp of experiences">
+      <h3 class="card-role">{{ exp.role }}</h3>
+      <span class="card-date">{{ exp.period }}</span>
+      <div class="card-company">{{ exp.company }}</div>
+      <p class="card-desc">{{ exp.description }}</p>
+      <ul class="card-bullets">
+        <li *ngFor="let d of exp.details">{{ d }}</li>
+      </ul>
+      <a *ngIf="exp.certificateUrl" [href]="exp.certificateUrl" target="_blank" rel="noopener noreferrer" class="credential-link">View training certificate <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
